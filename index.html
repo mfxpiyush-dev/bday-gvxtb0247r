@@ -22,6 +22,17 @@ p.sub{opacity:.9;margin-bottom:18px;font-size:1rem}
 .btn:active{transform:scale(.96)}
 .moon{font-size:5rem;animation:float 3s ease-in-out infinite}
 @keyframes float{50%{transform:translateY(-12px)}}
+.gift{font-size:6.5rem;margin-bottom:10px;transform-origin:50% 90%;animation:wiggle 2s ease-in-out infinite}
+@keyframes wiggle{0%,60%,100%{transform:rotate(0) scale(1)}10%{transform:rotate(-10deg) scale(1.05)}20%{transform:rotate(10deg) scale(1.05)}30%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}50%{transform:rotate(0)}}
+.gift.pop{animation:pop .9s ease-in forwards}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.5) rotate(-6deg)}100%{transform:scale(4);opacity:0}}
+.l1,.l2,.l3{opacity:0;animation:up .9s ease forwards}
+.l1{font-size:1.6rem;font-weight:800;animation-delay:.4s}
+.l2{font-size:1.15rem;margin-top:8px;animation-delay:1.6s}
+.l3{animation-delay:2.8s}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.sp{position:absolute;font-size:1.6rem;opacity:0;animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(30deg)}}
 .stars{position:fixed;inset:0;z-index:-1;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(2px 2px at 85% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 10% 80%,#fff,transparent);transition:opacity 2s}
 body.day .stars{opacity:0}
 .card{background:#ffffff26;backdrop-filter:blur(8px);border:1px solid #ffffff55;border-radius:18px;padding:18px;width:100%;max-width:380px;text-align:left}
@@ -51,10 +62,14 @@ body.day .stars{opacity:0}
 
 <!-- 1 night -->
 <section class="scene" id="s0">
-  <div class="moon">🌙</div>
-  <h2 style="margin-top:18px">Shhh… 🤫</h2>
-  <p class="sub">It's 10th December ✨</p>
-  <button class="btn" onclick="sunrise()">Tap to open ☀️</button>
+  <span class="sp" style="left:14%;top:22%;animation-delay:.2s">✨</span>
+  <span class="sp" style="left:80%;top:18%;animation-delay:.9s">⭐</span>
+  <span class="sp" style="left:22%;top:72%;animation-delay:1.4s">✨</span>
+  <span class="sp" style="left:76%;top:68%;animation-delay:.5s">🌟</span>
+  <div class="gift" id="gift">🎁</div>
+  <p class="l1">It's 10th of December ✨</p>
+  <p class="l2">There's something waiting for you…</p>
+  <button class="btn l3" onclick="sunrise()">Open it 🎁</button>
 </section>
 
 <!-- 2 wish -->
@@ -175,9 +190,9 @@ function show(i){
   document.querySelectorAll("#dots i").forEach((d,k)=>d.classList.toggle("on",k===i));
 }
 function next(){if(cur<scenes.length-1){show(cur+1);if(scenes[cur].id==="sE")confetti()}}
-function sunrise(){document.body.classList.add("day");confetti();setTimeout(next,900)}
+function sunrise(){$("#gift").classList.add("pop");setTimeout(()=>{document.body.classList.add("day");confetti()},450);setTimeout(next,1300)}
 function redeem(i){const e=$("#cp"+i);e.classList.add("done");e.querySelector("button").textContent="Redeemed ✓";confetti(40)}
-function restart(){document.body.classList.remove("day");document.querySelectorAll(".flip.open").forEach(f=>f.classList.remove("open"));document.querySelectorAll(".coupon.done").forEach((e,k)=>{e.classList.remove("done");e.querySelector("button").textContent="Redeem"});show(0)}
+function restart(){$("#gift").classList.remove("pop");document.body.classList.remove("day");document.querySelectorAll(".flip.open").forEach(f=>f.classList.remove("open"));document.querySelectorAll(".coupon.done").forEach((e,k)=>{e.classList.remove("done");e.querySelector("button").textContent="Redeem"});show(0)}
 
 // confetti
 const cv=$("#c"),cx=cv.getContext("2d");let ps=[],run=false;
